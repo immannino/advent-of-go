@@ -1,7 +1,7 @@
 package day02
 
 import (
-	"fmt"
+	"slices"
 	"strconv"
 
 	"advent-of-code/internal/aoc"
@@ -22,14 +22,6 @@ var key = "roygbv"
 // Return "" for a part that is not solved yet; it shows as "–" and is not tested.
 func Solve(in string) aoc.Answer {
 	d := day{input: in}
-	// examples := []string{
-	// 	"roygbv", "vbgyor", "vvvvvv",
-	// }
-
-	// for _, v := range examples {
-	// 	d.input = v
-	// 	fmt.Println(v, d.part1())
-	// }
 
 	return aoc.Answer{Part1: d.part1(), Part2: d.part2()}
 }
@@ -39,11 +31,15 @@ func Solve(in string) aoc.Answer {
 // starting on "r", each char of the input string is a modulus
 // based on location.
 func (d *day) part1() string {
+	return strconv.Itoa(solve(d.input))
+}
+
+func solve(d string) int {
 	modulo := len(key)
 	cursor := "r"
 	steps := 0
 
-	for _, v := range d.input {
+	for _, v := range d {
 		next := moduloKey(string(v))
 		curr := moduloKey(cursor)
 
@@ -58,9 +54,7 @@ func (d *day) part1() string {
 		cursor = string(v)
 	}
 
-	fmt.Println(steps)
-
-	return strconv.Itoa(steps)
+	return steps
 }
 
 func moduloKey(s string) int {
@@ -81,4 +75,33 @@ func moduloKey(s string) int {
 	}
 	return -1
 }
-func (d *day) part2() string { return "" }
+
+func (d *day) part2() string {
+	r := []rune(d.input)
+
+	slices.SortFunc(r, func(a rune, b rune) int {
+		return moduloKeyRank(string(b)) - moduloKeyRank(string(a))
+	})
+
+	s := string(r)
+
+	return strconv.Itoa(solve(s))
+}
+
+func moduloKeyRank(s string) int {
+	switch s {
+	case "r":
+		return 6
+	case "o":
+		return 1
+	case "y":
+		return 2
+	case "g":
+		return 3
+	case "b":
+		return 4
+	case "v":
+		return 5
+	}
+	return -1
+}
