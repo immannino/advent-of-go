@@ -1,0 +1,72 @@
+name: Deploy results site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 1-25 12 *" # daily during December, after the puzzle unlocks
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test ./...
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the history section reads git log
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      # Optional: with an AOC_SESSION repository secret the site is built from live
+      # runs (real timings). Without it, answers.json is used and timings show "–".
+      # Inputs stay on the runner; only answers are published.
+      - name: Cache puzzle inputs (so deploys do not re-download them)
+        uses: actions/cache@v4
+        with:
+          path: inputs
+          key: aoc-inputs-${{ github.run_id }}
+          restore-keys: aoc-inputs-
+
+      - name: Download puzzle inputs
+        env:
+          AOC_SESSION: ${{ secrets.AOC_SESSION }}
+        run: |
+          if [ -n "$AOC_SESSION" ]; then
+            for y in $(ls solutions | grep -E '^y[0-9]{4}$' | tr -d y); do go run . fetch "$y" || true; done
+          else
+            echo "AOC_SESSION not set; building from answers.json"
+          fi
+
+      - name: Build site
+        run: go run . site --out site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
