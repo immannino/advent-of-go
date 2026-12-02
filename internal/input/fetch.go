@@ -113,8 +113,9 @@ func (c *Client) FetchInput(year, day int, force bool) (bool, error) {
 
 // Puzzle is the scraped description page.
 type Puzzle struct {
-	Title   string // e.g. "Gift Shop"
-	Example string // best-guess example input, may be empty
+	Title    string // e.g. "Gift Shop"
+	Example  string // best-guess example input, may be empty
+	Markdown string // the puzzle text (every unlocked part) as Markdown
 }
 
 var (
@@ -127,7 +128,7 @@ var (
 // The example is the first code block after the first "for example" phrase,
 // which is right for most (not all) puzzles; always eyeball it.
 func ParsePuzzle(page string) Puzzle {
-	var p Puzzle
+	p := Puzzle{Markdown: HTMLToMarkdown(page)}
 	if m := titleRe.FindStringSubmatch(page); m != nil {
 		p.Title = html.UnescapeString(tagRe.ReplaceAllString(m[1], ""))
 	}

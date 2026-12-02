@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"time"
 
 	"advent-of-code/internal/aoc"
@@ -15,13 +16,17 @@ import (
 
 var fetchCmd = &cli.Command{
 	Name:      "fetch",
-	Usage:     "Download puzzle inputs (and best-guess examples) from adventofcode.com",
+	Usage:     "Download puzzle inputs, puzzle text (Markdown) and optional examples from adventofcode.com",
 	ArgsUsage: "[year] [day]",
 	Description: `Needs your session cookie in AOC_SESSION, ./.aoc_session or ~/.config/aoc/session
 (copy the "session" cookie from your browser while logged in to adventofcode.com).
 
 With no arguments: today's puzzle during December, otherwise every registered day of
-the latest year. Existing files are never overwritten unless --force.`,
+the latest year. Existing files are never overwritten unless --force.
+
+The puzzle text is saved to puzzles/<year>/day<N>.md (gitignored) and refreshed on
+every fetch, so after solving part one just run "aoc fetch" again to pick up part
+two (inputs are not re-downloaded). Read it with "aoc puzzle".`,
 	Flags: append([]cli.Flag{
 		&cli.BoolFlag{Name: "examples", Aliases: []string{"e"}, Usage: "also scrape the first example from the puzzle page into examples/ (check it by eye!)"},
 		&cli.BoolFlag{Name: "force", Aliases: []string{"f"}, Usage: "overwrite files that already exist"},
@@ -56,13 +61,11 @@ the latest year. Existing files are never overwritten unless --force.`,
 			case got:
 				ui.Successf("%d day %d: input downloaded", d.year, d.day)
 			default:
-				ui.Debugf("%d day %d: input already present", d.year, d.day)
+				ui.Infof("%d day %d: input already present (use --force to re-download)", d.year, d.day)
 			}
-			if c.Bool("examples") {
-				if err := fetchExample(client, d.year, d.day, c.Bool("force")); err != nil {
-					ui.Errorf("%d day %d example: %v", d.year, d.day, err)
-					bad++
-				}
+			if err := fetchPuzzleFiles(client, d.year, d.day, c.Bool("force"), c.Bool("examples")); err != nil {
+				ui.Errorf("%d day %d puzzle: %v", d.year, d.day, err)
+				bad++
 			}
 		}
 		if bad > 0 {
@@ -102,10 +105,38 @@ func fetchDays(t target) ([]yearDay, error) {
 	return out, nil
 }
 
-func fetchExample(c *input.Client, year, day int, force bool) error {
+// fetchPuzzleFiles downloads the puzzle page once and refreshes the saved
+// Markdown text (it is a cache of a page that changes as you solve it, so it
+// is always rewritten) and, when examples is set, saves a best-guess example.
+func fetchPuzzleFiles(c *input.Client, year, day int, force, examples bool) error {
+	mdPath, err := input.PuzzlePath(year, day)
+	if err != nil {
+		return err
+	}
 	p, err := c.FetchPuzzle(year, day)
 	if err != nil {
 		return err
+	}
+	if p.Markdown == "" {
+		ui.Warnf("%d day %d: no puzzle text found on the page", year, day)
+	} else {
+		old, _ := os.ReadFile(mdPath)
+		switch {
+		case string(old) == p.Markdown:
+			ui.Debugf("%d day %d: puzzle text unchanged", year, day)
+		default:
+			if _, err := input.Write(mdPath, p.Markdown, true); err != nil {
+				return err
+			}
+			verb := "saved"
+			if len(old) > 0 {
+				verb = "updated"
+			}
+			ui.Successf("%d day %d: puzzle text %s (puzzles/%d/day%d.md)", year, day, verb, year, day)
+		}
+	}
+	if !examples {
+		return nil
 	}
 	if p.Example == "" {
 		ui.Warnf("%d day %d: no example block found on the puzzle page", year, day)

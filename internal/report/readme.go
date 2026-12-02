@@ -74,7 +74,9 @@ const readmeTemplate = `# Advent of Go
 export AOC_SESSION=<your adventofcode.com session cookie>
 
 go run . new 2025 4        # scaffold solutions/y2025/day04/ (+ test), fetch title, input, example
-go run . fetch 2025        # download every unlocked input for a year
+go run . fetch 2025        # download every unlocked input (and puzzle text) for a year
+go run . puzzle 2025 4     # read the puzzle in the terminal (rendered with mdpp)
+go run . tmux 2025 4       # tmux layout: puzzle | editor over shell
 go run . run 2025 4        # run one day        (-e for the example, -n 20 to benchmark)
 go run . run               # run everything     (--accept records answers in answers.json)
 go run . list              # what is registered

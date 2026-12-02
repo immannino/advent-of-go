@@ -5,6 +5,7 @@
 //	inputs/<year>/day<N>.txt          personal puzzle input (gitignored)
 //	examples/<year>/day<N>.txt        example from the puzzle text (committed)
 //	examples/<year>/day<N>_part2.txt  optional part-2 specific example
+//	puzzles/<year>/day<N>.md          puzzle text as Markdown (gitignored)
 package input
 
 import (
@@ -49,6 +50,11 @@ func under(sub string, year int, name string) (string, error) {
 // InputPath is where the real puzzle input lives.
 func InputPath(year, day int) (string, error) {
 	return under("inputs", year, fmt.Sprintf("day%d.txt", day))
+}
+
+// PuzzlePath is where the puzzle description (Markdown) lives.
+func PuzzlePath(year, day int) (string, error) {
+	return under("puzzles", year, fmt.Sprintf("day%d.md", day))
 }
 
 // ExamplePath is where the example lives. part 0/1 means the shared example.

@@ -26,7 +26,7 @@ func Execute(args []string) int {
 			ui.Verbose = c.Bool("verbose")
 			return ctx, nil
 		},
-		Commands: []*cli.Command{runCmd, fetchCmd, newCmd, listCmd, readmeCmd, siteCmd},
+		Commands: []*cli.Command{runCmd, fetchCmd, puzzleCmd, tmuxCmd, newCmd, listCmd, readmeCmd, siteCmd},
 		// Bare `aoc` shows help. (It used to run every solution, which is now `aoc run`.)
 		Action: func(ctx context.Context, c *cli.Command) error { return cli.ShowAppHelp(c) },
 	}

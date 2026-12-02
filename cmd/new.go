@@ -55,6 +55,11 @@ With no arguments during December it scaffolds today's puzzle.`,
 				if p.Title != "" {
 					title = p.Title
 				}
+				if path, err := input.PuzzlePath(t.year, t.day); err == nil && p.Markdown != "" {
+					if wrote, _ := input.Write(path, p.Markdown, false); wrote {
+						ui.Successf("puzzle saved to %s", rel(root, path))
+					}
+				}
 				if path, err := input.ExamplePath(t.year, t.day, 1); err == nil && p.Example != "" {
 					if wrote, _ := input.Write(path, p.Example, false); wrote {
 						ui.Successf("example saved to %s (best guess — verify it)", rel(root, path))
