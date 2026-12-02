@@ -5,7 +5,6 @@ import (
 	_ "embed"
 	"encoding/json"
 	"html/template"
-	"math"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -56,8 +55,6 @@ type siteYear struct {
 type siteEntry struct {
 	Entry
 	P1, P2, Time string
-	Bar          int // 0-100, log-scaled relative runtime
-	Status       Status
 }
 
 // Site writes index.html, results.json, CNAME and .nojekyll into dir.
@@ -71,7 +68,7 @@ func Site(dir, domain string, es []Entry, history []Commit) error {
 		sy := siteYear{Year: g.Year, Stars: Stars(g.Entries), Total: FormatTotal(g.Entries)}
 		for _, e := range g.Entries {
 			sy.Entries = append(sy.Entries, siteEntry{Entry: e, P1: cell(e.Part1), P2: cell(e.Part2),
-				Time: FormatDuration(e), Bar: bar(e), Status: e.Status()})
+				Time: FormatDuration(e)})
 		}
 		years = append(years, sy)
 	}
@@ -114,23 +111,5 @@ func FormatTotal(es []Entry) string {
 	}
 	return FormatDuration(Entry{Result: resultWith(d), Source: SourceLive})
 }
-
-func bar(e Entry) int {
-	if e.Source != SourceLive || e.Duration <= 0 {
-		return 0
-	}
-	// log scale: 1µs -> ~5%, 1s -> 100%
-	us := float64(e.Duration) / float64(time.Microsecond)
-	v := 100 * (log10(us) + 0.5) / 6.5
-	switch {
-	case v < 3:
-		return 3
-	case v > 100:
-		return 100
-	}
-	return int(v)
-}
-
-func log10(f float64) float64 { return math.Log10(f) }
 
 func resultWith(d time.Duration) aoc.Result { return aoc.Result{Duration: d} }
