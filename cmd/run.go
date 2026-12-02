@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -10,7 +11,7 @@ import (
 	"advent-of-code/internal/report"
 	"advent-of-code/internal/ui"
 
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
 var runCmd = &cli.Command{
@@ -23,8 +24,8 @@ var runCmd = &cli.Command{
 		&cli.BoolFlag{Name: "no-fetch", Usage: "do not download missing inputs"},
 		&cli.BoolFlag{Name: "accept", Usage: "record the answers in answers.json (used by tests)"},
 		&cli.StringFlag{Name: "json", Usage: "also write results to this file"},
-	}, targetFlags...),
-	Action: func(c *cli.Context) error {
+	}, targetFlags()...),
+	Action: func(ctx context.Context, c *cli.Command) error {
 		t, err := parseTarget(c)
 		if err != nil {
 			return err

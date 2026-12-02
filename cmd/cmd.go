@@ -2,6 +2,7 @@
 package cmd
 
 import (
+	"context"
 	"fmt"
 	"strconv"
 	"time"
@@ -9,27 +10,27 @@ import (
 	"advent-of-code/internal/ui"
 	_ "advent-of-code/solutions" // registers every puzzle
 
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
 // Execute runs the CLI and returns the process exit code.
 func Execute(args []string) int {
-	app := &cli.App{
+	app := &cli.Command{
 		Name:    "aoc",
 		Usage:   "Advent of Code runner: solve, fetch, scaffold and publish",
 		Version: "2.0",
 		Flags: []cli.Flag{
-			&cli.BoolFlag{Name: "verbose", EnvVars: []string{"AOC_VERBOSE"}, Usage: "debug logging (before the command: aoc --verbose run)"},
+			&cli.BoolFlag{Name: "verbose", Sources: cli.EnvVars("AOC_VERBOSE"), Usage: "debug logging (before the command: aoc --verbose run)"},
 		},
-		Before: func(c *cli.Context) error {
+		Before: func(ctx context.Context, c *cli.Command) (context.Context, error) {
 			ui.Verbose = c.Bool("verbose")
-			return nil
+			return ctx, nil
 		},
 		Commands: []*cli.Command{runCmd, fetchCmd, newCmd, listCmd, readmeCmd, siteCmd},
 		// Bare `aoc` shows help. (It used to run every solution, which is now `aoc run`.)
-		Action: func(c *cli.Context) error { return cli.ShowAppHelp(c) },
+		Action: func(ctx context.Context, c *cli.Command) error { return cli.ShowAppHelp(c) },
 	}
-	if err := app.Run(args); err != nil {
+	if err := app.Run(context.Background(), args); err != nil {
 		if _, silent := err.(exitError); !silent {
 			ui.Errorf("%v", err)
 		}
@@ -60,7 +61,7 @@ func defaultYear() int {
 }
 
 // parseTarget reads `[year] [day]` positionals, with -y/-d as alternatives.
-func parseTarget(c *cli.Context) (target, error) {
+func parseTarget(c *cli.Command) (target, error) {
 	var t target
 	nums := []int{}
 	for _, a := range c.Args().Slice() {
@@ -71,7 +72,7 @@ func parseTarget(c *cli.Context) (target, error) {
 		nums = append(nums, n)
 	}
 	if len(nums) > 2 {
-		return t, fmt.Errorf("too many arguments; usage: %s [year] [day]", c.Command.Name)
+		return t, fmt.Errorf("too many arguments; usage: %s [year] [day]", c.Name)
 	}
 	if len(nums) >= 1 {
 		t.year = nums[0]
@@ -97,7 +98,11 @@ func parseTarget(c *cli.Context) (target, error) {
 	return t, nil
 }
 
-var targetFlags = []cli.Flag{
-	&cli.IntFlag{Name: "year", Aliases: []string{"y"}, Usage: "year (or first positional argument)"},
-	&cli.IntFlag{Name: "day", Aliases: []string{"d"}, Usage: "day (or second positional argument)"},
+// targetFlags returns fresh flag instances; v3 flags carry parse state, so
+// they must not be shared between commands.
+func targetFlags() []cli.Flag {
+	return []cli.Flag{
+		&cli.IntFlag{Name: "year", Aliases: []string{"y"}, Usage: "year (or first positional argument)"},
+		&cli.IntFlag{Name: "day", Aliases: []string{"d"}, Usage: "day (or second positional argument)"},
+	}
 }

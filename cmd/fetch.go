@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"time"
@@ -9,7 +10,7 @@ import (
 	"advent-of-code/internal/input"
 	"advent-of-code/internal/ui"
 
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
 var fetchCmd = &cli.Command{
@@ -24,8 +25,8 @@ the latest year. Existing files are never overwritten unless --force.`,
 	Flags: append([]cli.Flag{
 		&cli.BoolFlag{Name: "examples", Aliases: []string{"e"}, Usage: "also scrape the first example from the puzzle page into examples/ (check it by eye!)"},
 		&cli.BoolFlag{Name: "force", Aliases: []string{"f"}, Usage: "overwrite files that already exist"},
-	}, targetFlags...),
-	Action: func(c *cli.Context) error {
+	}, targetFlags()...),
+	Action: func(ctx context.Context, c *cli.Command) error {
 		t, err := parseTarget(c)
 		if err != nil {
 			return err

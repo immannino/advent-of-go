@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 
@@ -9,7 +10,7 @@ import (
 	"advent-of-code/internal/report"
 	"advent-of-code/internal/ui"
 
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
 // collectAll runs every solution that has an input and falls back to the
@@ -45,7 +46,7 @@ var readmeCmd = &cli.Command{
 	Name:  "readme",
 	Usage: "Regenerate README.md with the results tables",
 	Flags: []cli.Flag{&cli.BoolFlag{Name: "no-run", Usage: "do not run solutions; use answers.json only"}},
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		es, err := collectAll(!c.Bool("no-run"))
 		if err != nil {
 			return err
@@ -74,7 +75,7 @@ var siteCmd = &cli.Command{
 		&cli.StringFlag{Name: "domain", Value: "aoc.mannino.dev", Usage: "custom domain written to CNAME ('' to skip)"},
 		&cli.BoolFlag{Name: "no-run", Usage: "do not run solutions; use answers.json only"},
 	},
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		es, err := collectAll(!c.Bool("no-run"))
 		if err != nil {
 			return err
@@ -105,8 +106,8 @@ var listCmd = &cli.Command{
 	Name:      "list",
 	Usage:     "List registered puzzles and which inputs/examples are on disk",
 	ArgsUsage: "[year]",
-	Flags:     targetFlags,
-	Action: func(c *cli.Context) error {
+	Flags:     targetFlags(),
+	Action: func(ctx context.Context, c *cli.Command) error {
 		t, err := parseTarget(c)
 		if err != nil {
 			return err

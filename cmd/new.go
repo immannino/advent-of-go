@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	"os"
@@ -13,7 +14,7 @@ import (
 	"advent-of-code/internal/input"
 	"advent-of-code/internal/ui"
 
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
 var newCmd = &cli.Command{
@@ -25,8 +26,8 @@ imports it from solutions/all.go, and (when a session cookie is available and th
 is unlocked) downloads the title, your input and a best-guess example.
 
 With no arguments during December it scaffolds today's puzzle.`,
-	Flags: targetFlags,
-	Action: func(c *cli.Context) error {
+	Flags: targetFlags(),
+	Action: func(ctx context.Context, c *cli.Command) error {
 		t, err := parseTarget(c)
 		if err != nil {
 			return err
