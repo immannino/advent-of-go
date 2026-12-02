@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Advent of Go — {{.Stars}}★</title>
-  <meta name="description" content="Advent of Code solutions in Go: answers, runtimes and history.">
+  <title>Advent of Code in Go</title>
+  <meta name="description" content="Solutions to Advent of Code puzzles, written in Go: answers, runtimes and history.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0f2b1c">
   {{if .Domain}}<link rel="canonical" href="https://{{.Domain}}/">{{end}}
@@ -15,9 +15,9 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/immannino/yearn.css@0.1.2/dist/yearn.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/immannino/yearn.css@0.1.2/dist/themes/wintergreen.min.css">
   <style>
-    /* the only custom rules: right-align the numeric columns */
-    td:nth-child(n+3), th:nth-child(n+3) { text-align: end; }
-    td:first-child, th:first-child { width: 1%; }
+    /* the only custom rules: right-align the numeric columns of the year tables */
+    section[id^="y2"] :is(td, th):nth-child(n+3) { text-align: end; }
+    section[id^="y2"] :is(td, th):first-child { width: 1%; }
   </style>
 </head>
 <body>
@@ -32,12 +32,13 @@
   </nav>
   <hgroup>
     <p>Advent of Code, in Go</p>
-    <h1>{{.Stars}}★ <em>and counting</em></h1>
-    <p>{{.Stars}} of {{.MaxStars}} stars across {{len .Years}} years, with answers, runtimes and history. Puzzle inputs are never published.</p>
+    <h1>A December calendar of <em>puzzles</em></h1>
+    <p><a href="https://adventofcode.com/about">Advent of Code</a> is an annual Advent calendar of small programming puzzles by Eric Wastl. One puzzle unlocks each day of December at midnight Eastern, each with two parts and a star apiece. This is a collection of Go solutions, with answers, runtimes and history.</p>
   </hgroup>
   <p>
-    <a href="https://github.com/immannino/advent-of-go" role="button">Source</a>
-    <a href="results.json" role="button">results.json</a>
+    <a href="https://adventofcode.com" role="button">adventofcode.com</a>
+    <a href="https://adventofcode.com/about" role="button">How it works</a>
+    <a href="https://adventofcode.com/events" role="button">Past events</a>
   </p>
 </header>
 
@@ -45,8 +46,8 @@
 {{range .Years}}
   <section id="y{{.Year}}">
     <hgroup>
-      <h5>{{.Year}}</h5>
-      <h2>{{.Stars}}★ <em>{{.Total}}</em></h2>
+      <h5><a href="https://adventofcode.com/{{.Year}}">Advent of Code {{.Year}}</a></h5>
+      <h2>{{.Stars}} of {{.Max}} stars <em>{{.Total}}</em></h2>
     </hgroup>
     <table>
       <caption><a href="https://adventofcode.com/{{.Year}}">adventofcode.com/{{.Year}}</a></caption>
@@ -62,6 +63,22 @@
           <td>{{.P2}}</td>
           <td>{{.Time}}</td>
         </tr>
+      {{end}}
+      </tbody>
+    </table>
+  </section>
+{{end}}
+
+{{if .Highlights}}
+  <section id="highlights">
+    <hgroup>
+      <h5>Highlights</h5>
+      <h2>By the <em>numbers</em></h2>
+    </hgroup>
+    <table>
+      <tbody>
+      {{range .Highlights}}
+        <tr><td>{{.Label}}</td><td>{{.Value}}</td><td>{{.Note}}</td></tr>
       {{end}}
       </tbody>
     </table>
@@ -86,7 +103,11 @@
 {{end}}
 </main>
 
-<footer>Generated {{.Generated}}. Runtimes are wall-clock for both parts on the build machine.</footer>
+<footer>
+  Puzzles and inputs belong to <a href="https://adventofcode.com">Advent of Code</a>; inputs are not published here.
+  <a href="https://github.com/immannino/advent-of-go">Source</a> · <a href="results.json">results.json</a> ·
+  generated {{.Generated}}. Runtimes are wall-clock for both parts on the build machine.
+</footer>
 
 </body>
 </html>

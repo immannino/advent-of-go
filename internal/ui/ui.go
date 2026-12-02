@@ -159,7 +159,7 @@ func printTable(w io.Writer, header []string, rows [][]cell, right map[int]bool)
 // Year prints one year's results as a table.
 func Year(year int, entries []report.Entry) {
 	fmt.Fprintf(Out, "\n%s  %s\n", paint(Out, red, "🎄 Advent of Code "+fmt.Sprint(year)),
-		paint(Out, gold, fmt.Sprintf("%d★", report.Stars(entries))))
+		paint(Out, gold, fmt.Sprintf("%d/%d★", report.Stars(entries), report.MaxStars(year))))
 
 	var total time.Duration
 	var rows [][]cell

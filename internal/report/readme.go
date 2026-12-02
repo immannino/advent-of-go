@@ -53,7 +53,7 @@ func FormatDuration(e Entry) string {
 // yearMarkdown renders one year's markdown table.
 func yearMarkdown(y YearEntries) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "### %d — %d★\n\n", y.Year, Stars(y.Entries))
+	fmt.Fprintf(&b, "### %d — %d/%d★\n\n", y.Year, Stars(y.Entries), MaxStars(y.Year))
 	b.WriteString("| Day | Puzzle | Part 1 | Part 2 | Time |\n|----:|--------|-------:|-------:|-----:|\n")
 	for _, e := range y.Entries {
 		fmt.Fprintf(&b, "| %d | [%s](https://adventofcode.com/%d/day/%d) | %s | %s | %s |\n",
@@ -66,7 +66,7 @@ const readmeTemplate = `# Advent of Go
 
 > Golang solutions to [Advent of Code](https://adventofcode.com), with a CLI runner, a test harness and a results site at **[aoc.mannino.dev](https://aoc.mannino.dev)**.
 
-**{{.Stars}}★** across {{len .Years}} years.
+**{{.Stars}}/{{.Max}}★** across {{len .Years}} years.
 
 ## Usage
 
@@ -104,6 +104,6 @@ func Readme(es []Entry) (string, error) {
 		return "", err
 	}
 	var b bytes.Buffer
-	err = t.Execute(&b, map[string]any{"Stars": Stars(es), "Years": GroupByYear(es)})
+	err = t.Execute(&b, map[string]any{"Stars": Stars(es), "Max": maxStars(GroupByYear(es)), "Years": GroupByYear(es)})
 	return b.String(), err
 }

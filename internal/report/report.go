@@ -75,6 +75,15 @@ func Stars(es []Entry) int {
 	return n
 }
 
+// MaxStars is the number of stars available in a year: 50 (25 days x 2) through
+// 2024; from 2025 the event runs 12 days, so 24.
+func MaxStars(year int) int {
+	if year >= 2025 {
+		return 24
+	}
+	return 50
+}
+
 // Totals sums live durations.
 func Totals(es []Entry) time.Duration {
 	var d time.Duration

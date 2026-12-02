@@ -4,6 +4,7 @@ import (
 	"bytes"
 	_ "embed"
 	"encoding/json"
+	"fmt"
 	"html/template"
 	"os"
 	"os/exec"
@@ -48,6 +49,7 @@ func History(root string, limit int) []Commit {
 type siteYear struct {
 	Year    int
 	Stars   int
+	Max     int
 	Total   string
 	Entries []siteEntry
 }
@@ -65,7 +67,7 @@ func Site(dir, domain string, es []Entry, history []Commit) error {
 	groups := GroupByYear(es)
 	var years []siteYear
 	for _, g := range groups {
-		sy := siteYear{Year: g.Year, Stars: Stars(g.Entries), Total: FormatTotal(g.Entries)}
+		sy := siteYear{Year: g.Year, Stars: Stars(g.Entries), Max: MaxStars(g.Year), Total: FormatTotal(g.Entries)}
 		for _, e := range g.Entries {
 			sy.Entries = append(sy.Entries, siteEntry{Entry: e, P1: cell(e.Part1), P2: cell(e.Part2),
 				Time: FormatDuration(e)})
@@ -78,7 +80,7 @@ func Site(dir, domain string, es []Entry, history []Commit) error {
 	}
 	var b bytes.Buffer
 	err = t.Execute(&b, map[string]any{
-		"Years": years, "Stars": Stars(es), "MaxStars": maxStars(es), "History": history,
+		"Years": years, "Stars": Stars(es), "MaxStars": maxStars(groups), "Highlights": highlights(groups), "History": history,
 		"Domain": domain, "Generated": time.Now().UTC().Format("2006-01-02 15:04 UTC"),
 	})
 	if err != nil {
@@ -101,7 +103,59 @@ func Site(dir, domain string, es []Entry, history []Commit) error {
 	return nil
 }
 
-func maxStars(es []Entry) int { return len(es) * 2 }
+func maxStars(gs []YearEntries) int {
+	n := 0
+	for _, g := range gs {
+		n += MaxStars(g.Year)
+	}
+	return n
+}
+
+// Highlight is one secondary stat on the site.
+type Highlight struct{ Label, Value, Note string }
+
+// highlights are intentionally modest: the puzzles are the point.
+func highlights(gs []YearEntries) []Highlight {
+	var out []Highlight
+	var all []Entry
+	full, days := 0, 0
+	bestYear, bestPct := 0, -1.0
+	for _, g := range gs {
+		all = append(all, g.Entries...)
+		for _, e := range g.Entries {
+			days++
+			if e.Status() == StatusSolved {
+				full++
+			}
+		}
+		if pct := float64(Stars(g.Entries)) / float64(MaxStars(g.Year)); pct > bestPct {
+			bestYear, bestPct = g.Year, pct
+		}
+	}
+	out = append(out, Highlight{"Stars", fmt.Sprintf("%d", Stars(all)), fmt.Sprintf("of %d available", maxStars(gs))})
+	out = append(out, Highlight{"Days finished", fmt.Sprintf("%d", full), fmt.Sprintf("of %d attempted", days)})
+	if bestYear != 0 {
+		out = append(out, Highlight{"Most complete year", fmt.Sprintf("%d", bestYear), fmt.Sprintf("%.0f%% of its stars", bestPct*100)})
+	}
+	var fast, slow *Entry
+	for i := range all {
+		e := &all[i]
+		if e.Source != SourceLive || e.Duration <= 0 || e.Status() == StatusTodo {
+			continue
+		}
+		if fast == nil || e.Duration < fast.Duration {
+			fast = e
+		}
+		if slow == nil || e.Duration > slow.Duration {
+			slow = e
+		}
+	}
+	if fast != nil {
+		out = append(out, Highlight{"Fastest", FormatDuration(*fast), fmt.Sprintf("%d day %d", fast.Year, fast.Day)})
+		out = append(out, Highlight{"Slowest", FormatDuration(*slow), fmt.Sprintf("%d day %d", slow.Year, slow.Day)})
+	}
+	return out
+}
 
 // FormatTotal is the summed live runtime of entries, or "–".
 func FormatTotal(es []Entry) string {
