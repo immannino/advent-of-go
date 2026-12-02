@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Advent of Go — {{.Stars}}★</title>
   <meta name="description" content="Advent of Code solutions in Go: answers, runtimes and history.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#15321f" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0f2b1c">
   {{if .Domain}}<link rel="canonical" href="https://{{.Domain}}/">{{end}}
 
-  <!-- yearn.css (classless) + the "holly" winter theme, pinned to a release. -->
+  <!-- yearn.css (classless) + the "wintergreen" theme, forced to dark mode (data-theme on <html>). -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/immannino/yearn.css@0.1.2/dist/yearn.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/immannino/yearn.css@0.1.2/dist/themes/holly.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/immannino/yearn.css@0.1.2/dist/themes/wintergreen.min.css">
   <style>
     /* the only custom rules: right-align the numeric columns */
     td:nth-child(n+3), th:nth-child(n+3) { text-align: end; }
