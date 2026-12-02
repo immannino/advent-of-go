@@ -1,0 +1,4 @@
+inputs/
+.aoc_session
+.env
+site/

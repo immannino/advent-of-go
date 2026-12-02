@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advent of Go — {{.Stars}}★</title>
+<meta name="description" content="Advent of Code solutions in Go: answers, runtimes and history.">
+<style>
+  :root { --bg:#0f0f23; --fg:#cccccc; --dim:#6c7086; --line:#23233f; --card:#161630; --gold:#ffff66; --green:#00cc00; --link:#99ff99; --bar:#2e7d5b; --err:#ff6b6b; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fafaf7; --fg:#24292f; --dim:#6a737d; --line:#e4e4de; --card:#fff; --gold:#b58900; --green:#1a7f37; --link:#0b6b2e; --bar:#7bc6a0; --err:#c0392b; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  main { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { margin:0; font-size:1.7rem; color:var(--green); text-shadow:0 0 6px color-mix(in srgb, var(--green) 40%, transparent); }
+  h2 { margin:2.5rem 0 .5rem; font-size:1.15rem; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; }
+  h2 .stars, .gold { color:var(--gold); }
+  .sub { color:var(--dim); margin:.25rem 0 1rem; }
+  nav { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 0; }
+  nav a { padding:.15rem .6rem; border:1px solid var(--line); border-radius:999px; }
+  a { color:var(--link); text-decoration:none; } a:hover { text-decoration:underline; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { padding:.4rem .7rem; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--dim); font-weight:normal; font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  td.title { white-space:normal; width:100%; }
+  tr:last-child td { border-bottom:0; }
+  .todo, .none { color:var(--dim); } .error { color:var(--err); }
+  .t { position:relative; min-width:7rem; }
+  .t i { position:absolute; left:0; bottom:0; height:2px; background:var(--bar); }
+  ol.history { list-style:none; margin:0; padding:0; }
+  ol.history li { padding:.3rem 0; border-bottom:1px dashed var(--line); display:flex; gap:1rem; }
+  ol.history time, ol.history code { color:var(--dim); }
+  footer { margin-top:3rem; color:var(--dim); font-size:.85rem; }
+  @media (max-width:640px){ th:nth-child(5), td:nth-child(5) { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Advent of Go</h1>
+  <p class="sub"><span class="gold">{{.Stars}}★</span> of {{.MaxStars}} · {{len .Years}} years · solutions written in Go ·
+    <a href="https://github.com/immannino/advent-of-go">source</a> · <a href="results.json">results.json</a></p>
+  <nav>{{range .Years}}<a href="#y{{.Year}}">{{.Year}}</a>{{end}}</nav>
+
+{{range .Years}}
+  <h2 id="y{{.Year}}"><span><a href="https://adventofcode.com/{{.Year}}">{{.Year}}</a></span><span class="stars">{{.Stars}}★ <span class="none">· {{.Total}}</span></span></h2>
+  <table>
+    <thead><tr><th class="num">Day</th><th>Puzzle</th><th class="num">Part 1</th><th class="num">Part 2</th><th class="num">Time</th></tr></thead>
+    <tbody>
+    {{range .Entries}}
+      <tr class="{{.Status}}">
+        <td class="num">{{.Day}}</td>
+        <td class="title"><a href="https://adventofcode.com/{{.Year}}/day/{{.Day}}">{{.Title}}</a>{{if .Err}} <span class="error">(error)</span>{{end}}</td>
+        <td class="num {{if eq .P1 "–"}}none{{end}}">{{.P1}}</td>
+        <td class="num {{if eq .P2 "–"}}none{{end}}">{{.P2}}</td>
+        <td class="num t">{{.Time}}{{if .Bar}}<i style="width:{{.Bar}}%"></i>{{end}}</td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+{{end}}
+
+{{if .History}}
+  <h2>History</h2>
+  <ol class="history">
+  {{range .History}}<li><time>{{.Date}}</time><code>{{.Hash}}</code><span>{{.Subject}}</span></li>{{end}}
+  </ol>
+{{end}}
+
+  <footer>Generated {{.Generated}}. Runtimes are wall-clock for both parts on the build machine; puzzle inputs are not published.</footer>
+</main>
+</body>
+</html>

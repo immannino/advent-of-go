@@ -1,9 +1,11 @@
 package main
 
 import (
+	"os"
+
 	"advent-of-code/cmd"
 )
 
 func main() {
-	cmd.Start()
+	os.Exit(cmd.Execute(os.Args))
 }
