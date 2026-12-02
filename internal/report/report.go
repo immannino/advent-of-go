@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"sort"
+	"slices"
 	"time"
 
 	"advent-of-code/internal/aoc"
@@ -211,7 +211,7 @@ func Run(s aoc.Solution, opts Options) Entry {
 		for i := 1; i < opts.Repeat; i++ {
 			ds = append(ds, aoc.Execute(s, in).Duration)
 		}
-		sort.Slice(ds, func(i, j int) bool { return ds[i] < ds[j] })
+		slices.Sort(ds)
 		res.Duration = ds[len(ds)/2]
 	}
 	return Entry{Result: res, Source: SourceLive}

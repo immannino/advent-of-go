@@ -2,6 +2,7 @@ package day05
 
 import (
 	"advent-of-code/internal/aoc"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -56,13 +57,7 @@ func hasThreeVowel(word string) bool {
 }
 
 func contains(valid *[]rune, letter rune) bool {
-	for _, c := range *valid {
-		if letter == c {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(*valid, letter)
 }
 
 func hasRepeatingChar(word string) bool {
@@ -103,13 +98,7 @@ func doesNotHaveSpecificStrings(word string) bool {
 }
 
 func isBadString(bad *[]string, word string) bool {
-	for _, c := range *bad {
-		if c == word {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(*bad, word)
 }
 
 // -- Part 2

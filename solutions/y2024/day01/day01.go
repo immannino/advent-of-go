@@ -39,7 +39,7 @@ func (w *day) part1() int {
 
 	sum := 0
 
-	for i := 0; i < len(left); i++ {
+	for i := range left {
 		if left[i] > right[i] {
 			sum += left[i] - right[i]
 		} else {

@@ -55,9 +55,9 @@ func Solve(in string) aoc.Answer {
 	var part1 int
 	var part2 int
 	input = in
-	rounds := strings.Split(input, "\n")
+	rounds := strings.SplitSeq(input, "\n")
 
-	for _, r := range rounds {
+	for r := range rounds {
 		hands := strings.Split(r, " ")
 
 		// Part 1

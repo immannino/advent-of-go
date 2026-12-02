@@ -13,8 +13,8 @@ func init() {
 func Solve(in string) aoc.Answer {
 	data := in
 	rows := strings.Split(data, "\n")
-	gammaStr := ""   // Most common bit
-	epsilonStr := "" // Inverse of Gamma
+	var gammaStr strings.Builder   // Most common bit
+	var epsilonStr strings.Builder // Inverse of Gamma
 	counts := make([]int, len(rows[0]))
 
 	for _, v := range rows {
@@ -31,16 +31,16 @@ func Solve(in string) aoc.Answer {
 
 	for _, v := range counts {
 		if v >= (len(rows) / 2) {
-			gammaStr += "1"
-			epsilonStr += "0"
+			gammaStr.WriteString("1")
+			epsilonStr.WriteString("0")
 		} else {
-			gammaStr += "0"
-			epsilonStr += "1"
+			gammaStr.WriteString("0")
+			epsilonStr.WriteString("1")
 		}
 	}
 
-	gamma, _ := strconv.ParseInt(gammaStr, 2, 64)
-	epsilon, _ := strconv.ParseInt(epsilonStr, 2, 64)
+	gamma, _ := strconv.ParseInt(gammaStr.String(), 2, 64)
+	epsilon, _ := strconv.ParseInt(epsilonStr.String(), 2, 64)
 	part1 := gamma * epsilon
 
 	oxyStr := filter(rows, "", true, 0, len(rows[0]))

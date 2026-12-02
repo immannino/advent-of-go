@@ -60,7 +60,7 @@ func (w *day) part2() int {
 		}
 
 		// Part 1
-		for clicks := 0; clicks < d; clicks++ {
+		for range d {
 			dial += mod
 
 			if dial == 0 {

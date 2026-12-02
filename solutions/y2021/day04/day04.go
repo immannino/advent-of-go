@@ -39,9 +39,9 @@ func Solve(in string) aoc.Answer {
 
 	for _, v := range rows {
 		tempBoard := Board{}
-		tempRows := strings.Split(v, "\n")
+		tempRows := strings.SplitSeq(v, "\n")
 
-		for _, r := range tempRows {
+		for r := range tempRows {
 			rowNums := strings.Split(r, " ")
 			tempRow := []BingoNumber{}
 			for _, num := range rowNums {

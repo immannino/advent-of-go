@@ -38,7 +38,7 @@ func Solve(in string) aoc.Answer {
 	smallest := 0
 	smallestMult := 0
 
-	for i := 0; i < len(horizontals); i++ {
+	for i := range horizontals {
 		if horizontals[i] < horizontals[smallest] {
 			smallest = i
 		}

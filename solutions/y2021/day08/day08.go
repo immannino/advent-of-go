@@ -44,9 +44,9 @@ func Solve(in string) aoc.Answer {
 
 		// Score the weights
 		for _, v := range segs {
-			digits := strings.Split(v, "")
+			digits := strings.SplitSeq(v, "")
 
-			for _, digit := range digits {
+			for digit := range digits {
 				if _, ok := charMap[digit]; ok {
 					charMap[digit] += 1
 				} else {

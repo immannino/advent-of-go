@@ -55,12 +55,12 @@ func (w *day) parseInput() {
 	for _, v := range w.input {
 		game := strings.Split(v, ": ")
 		w.gameMap[game[0]] = make(map[string]int)
-		pulls := strings.Split(game[1], "; ")
+		pulls := strings.SplitSeq(game[1], "; ")
 
-		for _, g := range pulls {
-			cubes := strings.Split(g, ", ")
+		for g := range pulls {
+			cubes := strings.SplitSeq(g, ", ")
 
-			for _, c := range cubes {
+			for c := range cubes {
 				cubeParts := strings.Split(c, " ")
 				cubeCount, _ := strconv.Atoi(cubeParts[0])
 				if _, ok := w.gameMap[game[0]][cubeParts[1]]; !ok {

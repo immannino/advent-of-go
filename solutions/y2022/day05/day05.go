@@ -12,8 +12,8 @@ func init() {
 }
 
 func Solve(in string) aoc.Answer {
-	var part1 string
-	var part2 string
+	var part1 strings.Builder
+	var part2 strings.Builder
 
 	input := in
 	instructions := strings.Split(input, "\n\n")
@@ -22,9 +22,9 @@ func Solve(in string) aoc.Answer {
 
 	copy(stacksPart2, stacks)
 
-	actions := strings.Split(instructions[1], "\n")
+	actions := strings.SplitSeq(instructions[1], "\n")
 
-	for _, line := range actions {
+	for line := range actions {
 		// Part 1
 		count, from, to := parseSupplyLine(line)
 		// Find items to move
@@ -46,19 +46,19 @@ func Solve(in string) aoc.Answer {
 
 	for _, v := range stacks {
 		if len(v) > 0 {
-			part1 += string(v[len(v)-1])
+			part1.WriteString(string(v[len(v)-1]))
 		}
 	}
 
 	for _, v := range stacksPart2 {
 		if len(v) > 0 {
-			part2 += string(v[len(v)-1])
+			part2.WriteString(string(v[len(v)-1]))
 		}
 	}
 
 	return aoc.Answer{
-		Part1: part1,
-		Part2: part2,
+		Part1: part1.String(),
+		Part2: part2.String(),
 	}
 }
 
@@ -70,7 +70,7 @@ func parseBoxes(input string) ([]string, int) {
 
 	for _, l := range linesWithout {
 		l += " " // Pad a space
-		for i := 0; i < cols; i++ {
+		for i := range cols {
 			item := l[i*4 : (i*4)+4]
 			if string(item[0]) == "[" {
 				val := strings.Trim(item, " []")

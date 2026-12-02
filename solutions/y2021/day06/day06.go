@@ -14,7 +14,7 @@ func Solve(in string) aoc.Answer {
 	data := in
 	fishes := make([]int, 9)
 
-	for _, v := range strings.Split(data, ",") {
+	for v := range strings.SplitSeq(data, ",") {
 		n, err := strconv.Atoi(v)
 		if err != nil {
 			panic(err)
@@ -24,7 +24,7 @@ func Solve(in string) aoc.Answer {
 	}
 
 	part1 := 0
-	for day := 0; day < 256; day++ {
+	for day := range 256 {
 		tempFishes := make([]int, 9)
 
 		if day == 80 {

@@ -34,7 +34,7 @@ func History(root string, limit int) []Commit {
 		return nil
 	}
 	var cs []Commit
-	for _, l := range strings.Split(strings.TrimSpace(string(out)), "\n") {
+	for l := range strings.SplitSeq(strings.TrimSpace(string(out)), "\n") {
 		p := strings.SplitN(l, "\x1f", 3)
 		if len(p) == 3 {
 			cs = append(cs, Commit{p[0], p[1], p[2]})

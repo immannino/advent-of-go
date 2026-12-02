@@ -23,7 +23,7 @@ func Solve(in string) aoc.Answer {
 
 func (w *day) part1() int {
 	count := 0
-	for _, r := range strings.Split(w.input, "\n") {
+	for r := range strings.SplitSeq(w.input, "\n") {
 		if isSafe(levels(r)) {
 			count++
 		}
@@ -37,7 +37,7 @@ func (w *day) part1() int {
 // obviously correct for report lengths this small.)
 func (w *day) part2() int {
 	count := 0
-	for _, r := range strings.Split(w.input, "\n") {
+	for r := range strings.SplitSeq(w.input, "\n") {
 		lv := levels(r)
 		if isSafe(lv) {
 			count++
