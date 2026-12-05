@@ -6,6 +6,7 @@ import (
 )
 
 func TestMod(t *testing.T) {
+	t.Parallel()
 	for _, c := range []struct{ n, m, want int }{{7, 5, 2}, {-1, 5, 4}, {-100, 100, 0}, {0, 3, 0}} {
 		if got := Mod(c.n, c.m); got != c.want {
 			t.Errorf("Mod(%d,%d)=%d want %d", c.n, c.m, got, c.want)
@@ -14,6 +15,7 @@ func TestMod(t *testing.T) {
 }
 
 func TestDigits(t *testing.T) {
+	t.Parallel()
 	for in, want := range map[int]int{0: 1, 9: 1, 10: 2, -123: 3, 1000000: 7} {
 		if got := Digits(in); got != want {
 			t.Errorf("Digits(%d)=%d want %d", in, got, want)
@@ -22,6 +24,7 @@ func TestDigits(t *testing.T) {
 }
 
 func TestMustInt(t *testing.T) {
+	t.Parallel()
 	if MustInt(" 42\n") != 42 {
 		t.Fatal("whitespace not trimmed")
 	}
@@ -34,6 +37,7 @@ func TestMustInt(t *testing.T) {
 }
 
 func TestLinesAndInts(t *testing.T) {
+	t.Parallel()
 	if got := Lines("a\r\nb\n\n"); !reflect.DeepEqual(got, []string{"a", "b"}) {
 		t.Errorf("Lines = %q", got)
 	}

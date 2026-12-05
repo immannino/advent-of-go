@@ -3,6 +3,7 @@ package input
 import "testing"
 
 func TestNormalize(t *testing.T) {
+	t.Parallel()
 	for in, want := range map[string]string{
 		"a\nb\n":     "a\nb",
 		"a\r\nb\r\n": "a\nb",
@@ -24,6 +25,7 @@ const samplePage = `<article class="day-desc"><h2>--- Day 2: Gift &amp; Shop ---
 </article>`
 
 func TestParsePuzzle(t *testing.T) {
+	t.Parallel()
 	p := ParsePuzzle(samplePage)
 	if p.Title != "Gift & Shop" {
 		t.Errorf("title = %q", p.Title)
@@ -34,6 +36,7 @@ func TestParsePuzzle(t *testing.T) {
 }
 
 func TestUnlockTime(t *testing.T) {
+	t.Parallel()
 	u := UnlockTime(2025, 3)
 	if u.UTC().Hour() != 5 || u.UTC().Day() != 3 {
 		t.Errorf("unlock should be 05:00 UTC on Dec 3, got %v", u.UTC())

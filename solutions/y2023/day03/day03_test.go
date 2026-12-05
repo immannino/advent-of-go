@@ -8,10 +8,12 @@ import (
 )
 
 func TestExample(t *testing.T) {
+	t.Parallel()
 	aoctest.Example(t, 2023, 3, aoc.Answer{Part1: "4361"})
 }
 
 // Checks the recorded answer for your real input; skips if it is not downloaded.
 func TestReal(t *testing.T) {
+	t.Parallel()
 	aoctest.Real(t, 2023, 3)
 }

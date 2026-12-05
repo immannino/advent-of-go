@@ -15,6 +15,7 @@ func entry(year, day int, p1, p2 string) Entry {
 }
 
 func TestStatusAndStars(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		e     Entry
 		st    Status
@@ -37,6 +38,7 @@ func TestStatusAndStars(t *testing.T) {
 }
 
 func TestAnswersSet(t *testing.T) {
+	t.Parallel()
 	a := Answers{}
 	a.Set(2025, 1, aoc.Answer{Part1: "5", Part2: "0"})
 	a.Set(2025, 1, aoc.Answer{Part1: "", Part2: "7"})
@@ -47,6 +49,7 @@ func TestAnswersSet(t *testing.T) {
 }
 
 func TestReadmeEscapesPipes(t *testing.T) {
+	t.Parallel()
 	md, err := Readme([]Entry{entry(2025, 1, "a|b", "2")})
 	if err != nil {
 		t.Fatal(err)
@@ -57,6 +60,7 @@ func TestReadmeEscapesPipes(t *testing.T) {
 }
 
 func TestSiteWritesFiles(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	es := []Entry{entry(2025, 1, "1", "2"), {Result: aoc.Result{Year: 2024, Day: 1, Title: "Old"}, Source: SourceMissing}}
 	if err := Site(dir, "aoc.example.dev", es, []Commit{{"abc123", "2025-12-01", "Day 1"}}); err != nil {

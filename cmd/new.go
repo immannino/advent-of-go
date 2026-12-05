@@ -155,13 +155,23 @@ import (
 // Expected answers come from the example in the puzzle text
 // (stored in examples/{{.Year}}/day{{.Day}}.txt). Leave a part empty to skip it.
 func TestExample(t *testing.T) {
+	t.Parallel()
 	aoctest.Example(t, {{.Year}}, {{.Day}}, aoc.Answer{Part1: "TODO", Part2: ""})
 }
 
 // Checks against your real input's recorded answer (go run . run --accept {{.Year}} {{.Day}}).
 // Skips automatically when the input is not downloaded.
 func TestReal(t *testing.T) {
+	t.Parallel()
 	aoctest.Real(t, {{.Year}}, {{.Day}})
+}
+
+// Optional: script your own input here instead of creating a file.
+// Skips while the input is blank. Leave a part empty to skip checking it.
+func TestInline(t *testing.T) {
+	t.Parallel()
+	aoctest.Inline(t, {{.Year}}, {{.Day}}, ` + "`" + `
+` + "`" + `, aoc.Answer{Part1: "", Part2: ""})
 }
 `))
 

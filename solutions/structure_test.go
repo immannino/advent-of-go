@@ -17,6 +17,7 @@ var dayDir = regexp.MustCompile(`^y(\d{4})[/\\]day(\d{2})$`)
 // registered (so a forgotten import in all.go fails loudly), every registered
 // puzzle lives where the layout says it should, and has a title and a test.
 func TestLayout(t *testing.T) {
+	t.Parallel()
 	onDisk := map[string]bool{}
 	dirs, _ := filepath.Glob("y*/day*")
 	for _, d := range dirs {

@@ -6,6 +6,10 @@
 //		aoctest.Example(t, 2025, 3, aoc.Answer{Part1: "357", Part2: "3121910778619"})
 //	}
 //
+// For ad-hoc cases, pass a literal input (no files needed):
+//
+//	aoctest.Inline(t, 2025, 3, "987\n123\n", aoc.Answer{Part1: "42"})
+//
 // Example reads examples/2025/day3.txt (created by `aoc new` / `aoc fetch -e`).
 // Real checks the solution against answers.json using the personal input and
 // skips cleanly when the input has not been downloaded (e.g. in CI).
@@ -13,6 +17,7 @@ package aoctest
 
 import (
 	"errors"
+	"strings"
 	"testing"
 
 	"advent-of-code/internal/aoc"
@@ -49,9 +54,14 @@ func run(t testing.TB, s aoc.Solution, in string) aoc.Answer {
 	return aoc.Answer{Part1: res.Part1, Part2: res.Part2}
 }
 
-// Inline runs a solution against a literal input.
+// Inline runs a solution against a literal input typed straight into the test,
+// handy for scripting quick cases without creating files. It skips when in is
+// blank, so an unfilled stub never fails. Leave a want part empty to skip it.
 func Inline(t testing.TB, year, day int, in string, want aoc.Answer) {
 	t.Helper()
+	if strings.TrimSpace(in) == "" {
+		t.Skip("no inline input provided")
+	}
 	check(t, "inline", run(t, solution(t, year, day), input.Normalize(in)), want)
 }
 

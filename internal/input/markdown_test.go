@@ -3,6 +3,7 @@ package input
 import "testing"
 
 func TestHTMLToMarkdown(t *testing.T) {
+	t.Parallel()
 	page := `<main><article class="day-desc"><h2>--- Day 2: Gift &amp; Shop ---</h2>
 <p>You see <em>two</em> things, <code>a<em>b</em></code>, and a <a href="/2025/day/2/input" target="_blank">link</a>.</p>
 <pre><code>11-22
@@ -26,6 +27,7 @@ func TestHTMLToMarkdown(t *testing.T) {
 }
 
 func TestHTMLToMarkdownEmpty(t *testing.T) {
+	t.Parallel()
 	if got := HTMLToMarkdown("<html>log in</html>"); got != "" {
 		t.Errorf("got %q, want empty", got)
 	}

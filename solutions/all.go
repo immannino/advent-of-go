@@ -40,4 +40,5 @@ import (
 	_ "advent-of-code/solutions/y2025/day02"
 	_ "advent-of-code/solutions/y2026/day01"
 	_ "advent-of-code/solutions/y2026/day02"
+	_ "advent-of-code/solutions/y2026/day03"
 )
